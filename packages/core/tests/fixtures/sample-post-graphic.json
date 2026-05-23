@@ -1,0 +1,22 @@
+{
+  "id": "n_abc123",
+  "url": "https://www.xiaohongshu.com/explore/n_abc123",
+  "type": "graphic",
+  "title": "夏日防晒不踩雷｜5 款实测对比",
+  "body": "姐妹们终于忍不住测了 5 款防晒霜……",
+  "tags": ["防晒", "夏日护肤", "测评"],
+  "topics": [],
+  "images": [
+    { "url": "https://x.com/cover.jpg", "is_cover": true, "width": 1080, "height": 1440 },
+    { "url": "https://x.com/p2.jpg", "is_cover": false }
+  ],
+  "author": {
+    "id": "u_qm",
+    "handle": "qiumei_lipstick",
+    "nickname": "秋梅"
+  },
+  "metrics": { "likes": 1240, "collects": 350, "comments_count": 88, "views": 25000 },
+  "publishedAt": "2026-05-22T08:00:00Z",
+  "capturedAt": "2026-05-23T03:15:00Z",
+  "source": "browser"
+}
