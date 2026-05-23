@@ -25,7 +25,8 @@ export function computeDerived(m: XhsMetrics): XhsMetrics {
     out.interaction_rate = Math.round(rate * 1000) / 1000;
   }
   if (m.likes !== undefined && m.collects !== undefined && m.likes > 0) {
-    out.collect_rate = m.collects / m.likes;
+    const rate = m.collects / m.likes;
+    out.collect_rate = Math.round(rate * 1000) / 1000;
   }
   return out;
 }

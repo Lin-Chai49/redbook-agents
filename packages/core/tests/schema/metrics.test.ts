@@ -50,4 +50,9 @@ describe("computeDerived", () => {
     const m = computeDerived({ likes: 0, collects: 50 });
     expect(m.collect_rate).toBeUndefined();
   });
+
+  test("rounds collect_rate to 3 decimals (matches interaction_rate semantics)", () => {
+    const m = computeDerived({ likes: 3, collects: 2 });
+    expect(m.collect_rate).toBe(0.667);
+  });
 });
