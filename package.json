@@ -1,0 +1,20 @@
+{
+  "name": "redbook-agents",
+  "version": "0.1.0-alpha.0",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "build": "bun --filter '*' run build",
+    "test": "bun --filter '*' test",
+    "typecheck": "bun --filter '*' run typecheck",
+    "format": "bunx prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "^3.4.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "bun": ">=1.2.0"
+  }
+}
