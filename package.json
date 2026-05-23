@@ -7,7 +7,7 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "bun --filter '*' run build",
+    "build": "bun --workspaces run build",
     "test": "bun --filter '*' test",
     "typecheck": "bun --workspaces run typecheck",
     "format": "bunx prettier --write ."
