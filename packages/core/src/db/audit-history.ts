@@ -20,8 +20,8 @@ interface AuditRowRaw {
 function hydrate(row: AuditRowRaw): AuditRecord {
   return {
     id: row.id,
-    account_id: row.account_id ?? undefined,
-    post_id: row.post_id ?? undefined,
+    ...(row.account_id !== null && { account_id: row.account_id }),
+    ...(row.post_id !== null && { post_id: row.post_id }),
     result: AuditResultSchema.parse(JSON.parse(row.result)),
     audited_at: row.audited_at,
   };

@@ -22,10 +22,10 @@ function hydrate(row: DailyMetricsRowRaw): DailyMetrics {
   return {
     account_id: row.account_id,
     date: row.date,
-    follower_count: row.follower_count ?? undefined,
-    total_likes: row.total_likes ?? undefined,
-    total_collects: row.total_collects ?? undefined,
-    total_comments: row.total_comments ?? undefined,
+    ...(row.follower_count !== null && { follower_count: row.follower_count }),
+    ...(row.total_likes !== null && { total_likes: row.total_likes }),
+    ...(row.total_collects !== null && { total_collects: row.total_collects }),
+    ...(row.total_comments !== null && { total_comments: row.total_comments }),
   };
 }
 

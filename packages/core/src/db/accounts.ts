@@ -39,11 +39,11 @@ function hydrate(row: AccountRowRaw): AccountRow {
   return {
     id: row.id,
     handle: row.handle,
-    nickname: row.nickname ?? undefined,
-    vertical: row.vertical ?? undefined,
-    profile_config: row.profile_config
-      ? JSON.parse(row.profile_config)
-      : undefined,
+    ...(row.nickname !== null && { nickname: row.nickname }),
+    ...(row.vertical !== null && { vertical: row.vertical }),
+    ...(row.profile_config !== null && {
+      profile_config: JSON.parse(row.profile_config),
+    }),
   };
 }
 
