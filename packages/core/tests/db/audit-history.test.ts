@@ -6,10 +6,7 @@ import { closeDb, openDb, type Db } from "../../src/db/connection.js";
 import { runMigrations } from "../../src/db/migrator.js";
 import { upsertAccount } from "../../src/db/accounts.js";
 import { insertPost } from "../../src/db/posts.js";
-import {
-  recordAudit,
-  listAuditsByPost,
-} from "../../src/db/audit-history.js";
+import { recordAudit, listAuditsByPost } from "../../src/db/audit-history.js";
 import type { XhsPost } from "../../src/schema/post.js";
 
 function p(id: string): XhsPost {

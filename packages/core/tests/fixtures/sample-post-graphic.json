@@ -7,7 +7,12 @@
   "tags": ["防晒", "夏日护肤", "测评"],
   "topics": [],
   "images": [
-    { "url": "https://x.com/cover.jpg", "is_cover": true, "width": 1080, "height": 1440 },
+    {
+      "url": "https://x.com/cover.jpg",
+      "is_cover": true,
+      "width": 1080,
+      "height": 1440
+    },
     { "url": "https://x.com/p2.jpg", "is_cover": false }
   ],
   "author": {
@@ -15,7 +20,12 @@
     "handle": "qiumei_lipstick",
     "nickname": "秋梅"
   },
-  "metrics": { "likes": 1240, "collects": 350, "comments_count": 88, "views": 25000 },
+  "metrics": {
+    "likes": 1240,
+    "collects": 350,
+    "comments_count": 88,
+    "views": 25000
+  },
   "publishedAt": "2026-05-22T08:00:00Z",
   "capturedAt": "2026-05-23T03:15:00Z",
   "source": "browser"

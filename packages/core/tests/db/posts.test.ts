@@ -5,11 +5,7 @@ import { join } from "node:path";
 import { closeDb, openDb, type Db } from "../../src/db/connection.js";
 import { runMigrations } from "../../src/db/migrator.js";
 import { upsertAccount } from "../../src/db/accounts.js";
-import {
-  insertPost,
-  getPost,
-  listPostsByAccount,
-} from "../../src/db/posts.js";
+import { insertPost, getPost, listPostsByAccount } from "../../src/db/posts.js";
 import type { XhsPost } from "../../src/schema/post.js";
 
 function samplePost(id: string): XhsPost {

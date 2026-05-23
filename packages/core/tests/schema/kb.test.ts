@@ -17,7 +17,8 @@ describe("KbEntrySchema", () => {
 
   test("accepts entry with embedding", () => {
     expect(
-      KbEntrySchema.safeParse({ ...sample, embedding: [0.1, 0.2, 0.3] }).success,
+      KbEntrySchema.safeParse({ ...sample, embedding: [0.1, 0.2, 0.3] })
+        .success,
     ).toBe(true);
   });
 
@@ -28,8 +29,8 @@ describe("KbEntrySchema", () => {
   });
 
   test("requires non-empty account_id", () => {
-    expect(
-      KbEntrySchema.safeParse({ ...sample, account_id: "" }).success,
-    ).toBe(false);
+    expect(KbEntrySchema.safeParse({ ...sample, account_id: "" }).success).toBe(
+      false,
+    );
   });
 });

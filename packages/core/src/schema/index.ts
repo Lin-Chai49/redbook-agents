@@ -1,15 +1,6 @@
-export {
-  XhsImageSchema,
-  type XhsImage,
-} from "./image.js";
-export {
-  XhsVideoSchema,
-  type XhsVideo,
-} from "./video.js";
-export {
-  XhsAuthorSchema,
-  type XhsAuthor,
-} from "./author.js";
+export { XhsImageSchema, type XhsImage } from "./image.js";
+export { XhsVideoSchema, type XhsVideo } from "./video.js";
+export { XhsAuthorSchema, type XhsAuthor } from "./author.js";
 export {
   XhsMetricsSchema,
   computeDerived,
@@ -35,12 +26,5 @@ export {
   type AuditIssue,
   type AuditResult,
 } from "./audit.js";
-export {
-  ViralPatternSchema,
-  type ViralPattern,
-} from "./viral.js";
-export {
-  KbEntrySchema,
-  KbCategorySchema,
-  type KbEntry,
-} from "./kb.js";
+export { ViralPatternSchema, type ViralPattern } from "./viral.js";
+export { KbEntrySchema, KbCategorySchema, type KbEntry } from "./kb.js";

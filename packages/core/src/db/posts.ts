@@ -6,11 +6,7 @@ export interface StoredPost {
   post: XhsPost;
 }
 
-export function insertPost(
-  db: Db,
-  account_id: string,
-  post: XhsPost,
-): void {
+export function insertPost(db: Db, account_id: string, post: XhsPost): void {
   db.run(
     `INSERT INTO posts (id, account_id, payload, captured_at) VALUES (?, ?, ?, ?)`,
     [post.id, account_id, JSON.stringify(post), post.capturedAt],

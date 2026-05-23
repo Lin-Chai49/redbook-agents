@@ -42,7 +42,10 @@ export function loadEffectiveConfig(opts: LoadOptions): EffectiveConfig {
   const { paths, account } = opts;
 
   const profile: ProfileConfig = existsSync(paths.configFile)
-    ? parseConfig(readJson(paths.configFile, "profile config"), paths.configFile)
+    ? parseConfig(
+        readJson(paths.configFile, "profile config"),
+        paths.configFile,
+      )
     : {};
 
   const accountCfg: ProfileConfig =

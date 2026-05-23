@@ -2,7 +2,7 @@ import type { Db } from "./connection.js";
 
 export interface DailyMetrics {
   account_id: string;
-  date: string;                          // YYYY-MM-DD
+  date: string; // YYYY-MM-DD
   follower_count?: number;
   total_likes?: number;
   total_collects?: number;
@@ -55,9 +55,7 @@ export function getDailyMetrics(
   date: string,
 ): DailyMetrics | undefined {
   const row = db
-    .query(
-      "SELECT * FROM metrics_daily WHERE account_id = ? AND date = ?",
-    )
+    .query("SELECT * FROM metrics_daily WHERE account_id = ? AND date = ?")
     .get(account_id, date) as DailyMetricsRowRaw | null;
   return row ? hydrate(row) : undefined;
 }

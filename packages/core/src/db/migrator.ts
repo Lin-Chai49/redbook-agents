@@ -13,9 +13,9 @@ function ensureMigrationsTable(db: Db): void {
 }
 
 function appliedNames(db: Db): Set<string> {
-  const rows = db
-    .query("SELECT name FROM _migrations")
-    .all() as { name: string }[];
+  const rows = db.query("SELECT name FROM _migrations").all() as {
+    name: string;
+  }[];
   return new Set(rows.map((r) => r.name));
 }
 

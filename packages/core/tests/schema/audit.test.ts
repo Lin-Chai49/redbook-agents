@@ -1,8 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import {
-  AuditIssueSchema,
-  AuditResultSchema,
-} from "../../src/schema/audit.js";
+import { AuditIssueSchema, AuditResultSchema } from "../../src/schema/audit.js";
 
 const issue = {
   category: "sensitive",

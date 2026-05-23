@@ -37,9 +37,9 @@ describe("runMigrations", () => {
   test("is idempotent on second run", () => {
     runMigrations(db);
     runMigrations(db);
-    const count = db
-      .query("SELECT COUNT(*) AS n FROM _migrations")
-      .get() as { n: number };
+    const count = db.query("SELECT COUNT(*) AS n FROM _migrations").get() as {
+      n: number;
+    };
     expect(count.n).toBe(1);
   });
 

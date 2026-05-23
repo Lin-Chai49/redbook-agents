@@ -34,7 +34,6 @@ export function resolvePaths(opts: ResolvePathsOptions = {}): ResolvedPaths {
     configFile: join(root, "config.json"),
     accountDir: (handle) => join(accountsDir, handle),
     kbDir: (handle) => join(accountsDir, handle, "kb"),
-    accountConfigFile: (handle) =>
-      join(accountsDir, handle, "config.json"),
+    accountConfigFile: (handle) => join(accountsDir, handle, "config.json"),
   };
 }

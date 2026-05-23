@@ -1,8 +1,5 @@
 export { resolvePaths, type ResolvedPaths } from "./paths.js";
-export {
-  loadEffectiveConfig,
-  type LoadOptions,
-} from "./loader.js";
+export { loadEffectiveConfig, type LoadOptions } from "./loader.js";
 export {
   DEFAULT_CONFIG,
   ProfileConfigSchema,
