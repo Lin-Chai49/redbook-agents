@@ -44,4 +44,15 @@ describe("resolvePaths", () => {
       join(tmp, "accounts", "@qiumei_lipstick", "kb"),
     );
   });
+
+  test("account paths reject handles that leave the accounts directory", () => {
+    const p = resolvePaths({ env: { REDBOOK_AGENTS_DATA_DIR: tmp } });
+    expect(() => p.accountDir("..")).toThrow(/invalid account handle/);
+    expect(() => p.accountDir("a/b")).toThrow(/invalid account handle/);
+    expect(() => p.kbDir("../x")).toThrow(/invalid account handle/);
+    expect(() => p.accountConfigFile("a\\b")).toThrow(/invalid account handle/);
+    expect(p.accountConfigFile("@qiumei_lipstick")).toBe(
+      join(tmp, "accounts", "@qiumei_lipstick", "config.json"),
+    );
+  });
 });

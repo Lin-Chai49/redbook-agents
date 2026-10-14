@@ -34,10 +34,10 @@ export function upsertDailyMetrics(db: Db, m: DailyMetrics): void {
     `INSERT INTO metrics_daily (account_id, date, follower_count, total_likes, total_collects, total_comments)
      VALUES (?, ?, ?, ?, ?, ?)
      ON CONFLICT(account_id, date) DO UPDATE SET
-       follower_count = excluded.follower_count,
-       total_likes = excluded.total_likes,
-       total_collects = excluded.total_collects,
-       total_comments = excluded.total_comments`,
+       follower_count = COALESCE(excluded.follower_count, metrics_daily.follower_count),
+       total_likes = COALESCE(excluded.total_likes, metrics_daily.total_likes),
+       total_collects = COALESCE(excluded.total_collects, metrics_daily.total_collects),
+       total_comments = COALESCE(excluded.total_comments, metrics_daily.total_comments)`,
     [
       m.account_id,
       m.date,

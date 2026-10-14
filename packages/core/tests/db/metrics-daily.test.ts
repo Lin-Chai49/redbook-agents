@@ -46,6 +46,28 @@ describe("metrics_daily repo", () => {
     });
     const m = getDailyMetrics(db, "u_1", "2026-05-22");
     expect(m?.follower_count).toBe(120);
+    expect(m?.total_likes).toBe(600);
+  });
+
+  test("omitted counters stay when the same day is written again", () => {
+    upsertDailyMetrics(db, {
+      account_id: "u_1",
+      date: "2026-05-22",
+      follower_count: 100,
+      total_likes: 500,
+      total_collects: 200,
+      total_comments: 50,
+    });
+    upsertDailyMetrics(db, {
+      account_id: "u_1",
+      date: "2026-05-22",
+      follower_count: 110,
+    });
+    const m = getDailyMetrics(db, "u_1", "2026-05-22");
+    expect(m?.follower_count).toBe(110);
+    expect(m?.total_likes).toBe(500);
+    expect(m?.total_collects).toBe(200);
+    expect(m?.total_comments).toBe(50);
   });
 
   test("listDailyMetrics filters by date range", () => {

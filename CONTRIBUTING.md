@@ -19,7 +19,7 @@ We use a Bun workspaces monorepo. The single shipping package today is `@redbook
 
 ```bash
 bun --workspaces run typecheck   # tsc --noEmit (strict mode)
-bun test                         # 88 tests, ~130ms
+bun test                         # bun:test suite
 bun --workspaces run build       # builds packages/core/dist/
 bunx prettier --check .          # formatting gate
 bunx prettier --write .          # auto-format

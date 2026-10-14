@@ -19,6 +19,20 @@ export interface ResolvePathsOptions {
   home?: string;
 }
 
+function accountSegment(handle: string): string {
+  if (
+    handle.length === 0 ||
+    handle === "." ||
+    handle === ".." ||
+    handle.includes("/") ||
+    handle.includes("\\") ||
+    handle.includes("\0")
+  ) {
+    throw new Error(`invalid account handle: ${JSON.stringify(handle)}`);
+  }
+  return handle;
+}
+
 export function resolvePaths(opts: ResolvePathsOptions = {}): ResolvedPaths {
   const env = opts.env ?? process.env;
   const home = opts.home ?? homedir();
@@ -32,8 +46,9 @@ export function resolvePaths(opts: ResolvePathsOptions = {}): ResolvedPaths {
     cacheDir: join(root, "cache"),
     logsDir: join(root, "logs"),
     configFile: join(root, "config.json"),
-    accountDir: (handle) => join(accountsDir, handle),
-    kbDir: (handle) => join(accountsDir, handle, "kb"),
-    accountConfigFile: (handle) => join(accountsDir, handle, "config.json"),
+    accountDir: (handle) => join(accountsDir, accountSegment(handle)),
+    kbDir: (handle) => join(accountsDir, accountSegment(handle), "kb"),
+    accountConfigFile: (handle) =>
+      join(accountsDir, accountSegment(handle), "config.json"),
   };
 }

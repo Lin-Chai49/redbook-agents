@@ -36,6 +36,14 @@ export function upsertKbEntry(
       `account_id mismatch: parameter=${account_id} entry.account_id=${entry.account_id}`,
     );
   }
+  const owner = db
+    .query("SELECT account_id FROM kb_entries WHERE id = ?")
+    .get(entry.id) as { account_id: string } | null;
+  if (owner && owner.account_id !== account_id) {
+    throw new Error(
+      `kb entry ${entry.id} belongs to account ${owner.account_id}`,
+    );
+  }
   const embeddingBuf = entry.embedding
     ? new Uint8Array(new Float32Array(entry.embedding).buffer)
     : null;
@@ -69,15 +77,20 @@ export function listKbEntriesByAccount(db: Db, account_id: string): KbEntry[] {
   return rows.map(hydrate);
 }
 
+function literalLike(needle: string): string {
+  const escaped = needle.replace(/[\\%_]/g, (ch) => `\\${ch}`);
+  return `%${escaped}%`;
+}
+
 export function queryKbEntries(
   db: Db,
   account_id: string,
   needle: string,
 ): KbEntry[] {
-  const like = `%${needle}%`;
+  const like = literalLike(needle);
   const rows = db
     .query(
-      "SELECT * FROM kb_entries WHERE account_id = ? AND (title LIKE ? OR content LIKE ?)",
+      "SELECT * FROM kb_entries WHERE account_id = ? AND (title LIKE ? ESCAPE '\\' OR content LIKE ? ESCAPE '\\')",
     )
     .all(account_id, like, like) as KbRowRaw[];
   return rows.map(hydrate);
